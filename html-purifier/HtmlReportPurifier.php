@@ -101,7 +101,7 @@ class HtmlReportPurifier {
       <[^>]*(>|$)       # a string that starts with a <, up until the > or the end of the string
       |                 # or
       >                 # just a >
-      )%x', 'self::_filter_xss_split', $string);
+      )%x', [self::class, '_filter_xss_split'], $string);
   }
 
   /**
